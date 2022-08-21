@@ -225,6 +225,8 @@ id：`wdcd.line_edit`
 }
 ```
 
+![image](https://user-images.githubusercontent.com/55006226/185780556-3923a066-4299-46d6-8b65-27812a3156eb.png)
+
 ## 数值框
 
 id：`wdcd.spin_box`
@@ -261,6 +263,9 @@ id：`wdcd.spin_box`
 }
 ```
 
+![image](https://user-images.githubusercontent.com/55006226/185780592-ab386906-d121-4c0e-8c5b-340aac930c26.png)
+
+
 ## 下拉框
 
 id：`wdcd.combo_box`
@@ -289,6 +294,10 @@ id：`wdcd.combo_box`
 }
 ```
 
+![image](https://user-images.githubusercontent.com/55006226/185780567-aafbdc49-fe0c-4d99-b6bc-8670287b2628.png)
+
+![image](https://user-images.githubusercontent.com/55006226/185780574-79a26086-a369-4acb-a00e-1f7153eb7398.png)
+
 ## 选色器
 
 id：`wdcd.color_picker`
@@ -310,3 +319,9 @@ id：`wdcd.color_picker`
     'description': '在这里选择一个颜色'
 }
 ```
+
+![image](https://user-images.githubusercontent.com/55006226/185780608-ca715698-9ce7-4fbf-8262-8330c8dddbe0.png)
+
+![image](https://user-images.githubusercontent.com/55006226/185780619-ae3e95d3-ecba-46c4-9cae-ea866214c8cb.png)
+
+
