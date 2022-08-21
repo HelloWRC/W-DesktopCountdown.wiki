@@ -1,1 +1,122 @@
-WIP
+使用Universe Config接口，可以只通过字典来快速地构造配置界面，不需要手动构造ui。
+
+## 简介
+
+Universe Config接口模板项由一个字典构成，每一个键值对可以渲染为界面上的一个组件。此接口可以自动读取和保存配置文件中的值。每个键值对中，键为组件的名称，可以存储到配置文件中。值为这个组件的配置。例如在以下的示例中，这个模板包含了两个组件，分别名为`view1`和`view2`：
+
+```python
+{
+    'view1': {
+        # ...
+    },
+    'view2': {
+        # ...
+    }
+}
+```
+
+以下为应用内建的配置组件，您也可以通过插件添加您自定义的配置组件，详见文档[提供功能](https://github.com/HelloWRC/W-DesktopCountdown/wiki/%E6%8F%90%E4%BE%9B%E5%8A%9F%E8%83%BD)。
+
+| 组件名称 | 组件id | 数值类型 | 预览 |
+|---|---|---|---|
+| 标签 | wdcd.label | - | ![image](https://user-images.githubusercontent.com/55006226/185778259-6778a921-2b12-48fc-bcc4-40173af2c7ad.png) |
+| 分割线 | wdcd.line | - | ![image](https://user-images.githubusercontent.com/55006226/185778272-156e0161-80ec-4fca-a0fe-ea8848d4bbe8.png) |
+| 复选框 | wdcd.check_box | bool | ![image](https://user-images.githubusercontent.com/55006226/185778286-ced9e817-a1a9-4adf-9d8e-2e6cb7bb6daa.png) |
+| 单行文本框 | wdcd.line_edit | str | ![image](https://user-images.githubusercontent.com/55006226/185778322-1b3d1381-e4ae-4fcf-b8c3-5ab21f6ce894.png) |
+| 数字框 | wdcd.spin_box | int / float | ![image](https://user-images.githubusercontent.com/55006226/185778352-b14027f1-aa4d-4dab-900b-3460c8d945e6.png) |
+| 下拉框 | wdcd.combo_box | int | ![image](https://user-images.githubusercontent.com/55006226/185778374-1a59d28c-2781-408a-9ff5-769b3f5358ab.png) |
+| 选色器 | wdcd.color_picker | str | ![image](https://user-images.githubusercontent.com/55006226/185778388-35956ba2-6d0a-45c0-9a28-9e217325fa6f.png) |
+
+在一个配置单元中，`view`元素为要使用的组件的id。例如：
+```python
+{
+    'view': 'wdcd.label',
+    # ...
+}
+```
+
+以下为一个模板示例：
+```python
+{
+    'label': {
+        'view': 'wdcd.label',
+        'text': 'Hello world!'
+    },
+    'line': {
+        'view': 'wdcd.line'
+    },
+    'checkbox': {
+        'view': 'wdcd.check_box',
+        'name': '这是一个复选框',
+        'default': True,
+        'description': '这是一个复选框'
+    },
+    'line_edit': {
+        'view': 'wdcd.line_edit',
+        'name': '这是一个单行文本框',
+        'default': '欸嘿~',
+        'placeholder': 'ehe',
+        'description': '在这里随便输入点啥……'
+    },
+    'int': {
+        'view': 'wdcd.spin_box',
+        'type': 'int',
+        'name': '这是一个整数',
+        'default': 0,
+        'min': 0,
+        'max': 10,
+        # 可选选项
+        'description': '在这里输入一个整数',
+        'step': 1,
+        'prefix': '',
+        'suffix': ''
+    },
+    'float': {
+        'view': 'wdcd.spin_box',
+        'type': 'float',
+        'name': '这是一个浮点数',
+        'default': 11.4514,
+        'min': 0,
+        'max': 100,
+        # 可选选项
+        'description': '在这里输入一个浮点数',
+        'step': 0.1,
+        'prefix': '',
+        'suffix': ''
+    },
+    'combo_box': {
+        'view': 'wdcd.combo_box',
+        'name': '这是一个下拉框',
+        'items': [
+            'venti', 'kazuha', 'xiao', 'heizou'
+        ],
+        'default': 0,  # 索引值
+        # 可选选项
+        'description': '在这里选择一个颜色'
+    },
+    'color1': {
+        'view': 'wdcd.color_picker',
+        'name': '这是一个颜色',
+        'default': '#45b5a8',  # 索引值
+        # 可选选项
+        'description': '在这里选择一个颜色'
+    },
+    'color2': {
+        'view': 'wdcd.color_picker',
+        'name': '这是一个颜色',
+        'default': '#c84232',  # 索引值
+        # 可选选项
+        'description': '在这里选择一个颜色'
+    }
+}
+```
+最终的显示效果：
+
+![image](https://user-images.githubusercontent.com/55006226/185778521-331717c7-556c-4c2b-bb17-2b871a363808.png)
+
+
+
+
+
+……
+
