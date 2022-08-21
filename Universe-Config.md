@@ -40,7 +40,7 @@ Universe Config接口模板项由一个字典构成，每一个键值对可以�
 
 ```python
 {
-    'view': 'wdcd.label',
+    'view': 'wdcd.check_box',
     'default': True
 }
 ```
