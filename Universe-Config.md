@@ -19,13 +19,13 @@ Universe Config接口模板项由一个字典构成，每一个键值对可以�
 
 | 组件名称 | 组件id | 数值类型 | 预览 |
 |---|---|---|---|
-| 标签 | wdcd.label | - | ![image](https://user-images.githubusercontent.com/55006226/185778259-6778a921-2b12-48fc-bcc4-40173af2c7ad.png) |
-| 分割线 | wdcd.line | - | ![image](https://user-images.githubusercontent.com/55006226/185778272-156e0161-80ec-4fca-a0fe-ea8848d4bbe8.png) |
-| 复选框 | wdcd.check_box | bool | ![image](https://user-images.githubusercontent.com/55006226/185778286-ced9e817-a1a9-4adf-9d8e-2e6cb7bb6daa.png) |
-| 单行文本框 | wdcd.line_edit | str | ![image](https://user-images.githubusercontent.com/55006226/185778322-1b3d1381-e4ae-4fcf-b8c3-5ab21f6ce894.png) |
-| 数值框 | wdcd.spin_box | int / float | ![image](https://user-images.githubusercontent.com/55006226/185778352-b14027f1-aa4d-4dab-900b-3460c8d945e6.png) |
-| 下拉框 | wdcd.combo_box | int | ![image](https://user-images.githubusercontent.com/55006226/185778374-1a59d28c-2781-408a-9ff5-769b3f5358ab.png) |
-| 选色器 | wdcd.color_picker | str | ![image](https://user-images.githubusercontent.com/55006226/185778388-35956ba2-6d0a-45c0-9a28-9e217325fa6f.png) |
+| [标签](#标签) | wdcd.label | - | ![image](https://user-images.githubusercontent.com/55006226/185778259-6778a921-2b12-48fc-bcc4-40173af2c7ad.png) |
+| [分割线](#分割线) | wdcd.line | - | ![image](https://user-images.githubusercontent.com/55006226/185778272-156e0161-80ec-4fca-a0fe-ea8848d4bbe8.png) |
+| [复选框](#复选框) | wdcd.check_box | bool | ![image](https://user-images.githubusercontent.com/55006226/185778286-ced9e817-a1a9-4adf-9d8e-2e6cb7bb6daa.png) |
+| [单行文本框](#单行文本框) | wdcd.line_edit | str | ![image](https://user-images.githubusercontent.com/55006226/185778322-1b3d1381-e4ae-4fcf-b8c3-5ab21f6ce894.png) |
+| [数值框](#数值框) | wdcd.spin_box | int / float | ![image](https://user-images.githubusercontent.com/55006226/185778352-b14027f1-aa4d-4dab-900b-3460c8d945e6.png) |
+| [下拉框](#下拉框) | wdcd.combo_box | int | ![image](https://user-images.githubusercontent.com/55006226/185778374-1a59d28c-2781-408a-9ff5-769b3f5358ab.png) |
+| [选色器](#选色器) | wdcd.color_picker | str | ![image](https://user-images.githubusercontent.com/55006226/185778388-35956ba2-6d0a-45c0-9a28-9e217325fa6f.png) |
 
 在一个配置单元中，`view`元素为要使用的组件的id。例如：
 ```python
@@ -132,17 +132,67 @@ id：`wdcd.label`
 
 这个配置组件会显示一个文本。
 
+| 配置项目 | 元素名 | 是否必填 | 默认值 | 描述 | 示例 |
+|---|---|---|---|---|---
+| 文本 | `text` | 是 | - | 要显示的文本。 | `'Hello world!'` |
+| 自动换行 | `word_warp` | 否 | `False` | 如果是，那么在一行中无法完全显示的内容会换行到下一行。 | `True` |
+| 是否可选择 | `selectable` | 否 | `False` | 如果为是，那么文本可以被用户选中并复制。 | `'Hello world!'` |
+
+示例：
+```python
+{
+    'view': 'wdcd.label',
+    'text': 'Hello world!',
+    'word_warp': True,
+    'selectable': True
+}
+```
+显示出来的标签是会自动换行且可以被选中的。
+
+![image](https://user-images.githubusercontent.com/55006226/185778259-6778a921-2b12-48fc-bcc4-40173af2c7ad.png)
+
 ## 分割线
 
 id：`wdcd.line`
 
 这个配置组件会显示一条分割线。
 
+示例：
+```python
+{
+    'view': 'wdcd.line'
+}
+```
+会显示出一条分割线。
+
+![image](https://user-images.githubusercontent.com/55006226/185778272-156e0161-80ec-4fca-a0fe-ea8848d4bbe8.png)
+
 ## 复选框
 
 id：`wdcd.check_box`
 
+数据类型：`bool`
+
 这个配置组件会显示一个复选框。这个复选框可以在勾选和未勾选两种状态切换。
+
+| 配置项目 | 元素名 | 是否必填 | 默认值 | 描述 | 示例 |
+|---|---|---|---|---|---
+| _默认值_ | `default` | 是 | - | 参数的默认值。 | `True` |
+| 显示名 | `name` | 是 | - | 这个组件在界面上显示的文字 | `'这是一个复选框'` |
+| 描述 | `description` | 否 | 无 | 鼠标悬停在组件上时显示的提示文本 | `'这是一个复选框'` |
+
+示例：
+```python
+{
+    'view': 'wdcd.check_box',
+    'name': '这是一个复选框',
+    'default': True,
+    'description': '这是一个复选框'
+}
+```
+
+![image](https://user-images.githubusercontent.com/55006226/185779501-21bb42f0-e327-429b-85b0-258c789d1241.png)
+
 
 ## 单行文本框
 
