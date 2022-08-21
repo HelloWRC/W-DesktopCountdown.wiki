@@ -2,7 +2,7 @@
 
 ## 简介
 
-Universe Config接口模板项由一个字典构成，每一个键值对可以渲染为界面上的一个组件。此接口可以自动读取和保存配置文件中的值。每个键值对中，键为组件的名称，可以存储到配置文件中。值为这个组件的配置。例如在以下的示例中，这个模板包含了两个组件，分别名为`view1`和`view2`：
+Universe Config接口模板项由一个字典构成，每一个键值对可以渲染为界面上的一个组件。此接口可以自动读取和保存配置文件中的值。每个键值对中，键为组件的名称，可以存储到配置文件中。值为这个组件的配置。如果组件超出窗口，那么会自动显示一个滚动条。例如在以下的示例中，这个模板包含了两个组件，分别名为`view1`和`view2`：
 
 ```python
 {
@@ -23,7 +23,7 @@ Universe Config接口模板项由一个字典构成，每一个键值对可以�
 | 分割线 | wdcd.line | - | ![image](https://user-images.githubusercontent.com/55006226/185778272-156e0161-80ec-4fca-a0fe-ea8848d4bbe8.png) |
 | 复选框 | wdcd.check_box | bool | ![image](https://user-images.githubusercontent.com/55006226/185778286-ced9e817-a1a9-4adf-9d8e-2e6cb7bb6daa.png) |
 | 单行文本框 | wdcd.line_edit | str | ![image](https://user-images.githubusercontent.com/55006226/185778322-1b3d1381-e4ae-4fcf-b8c3-5ab21f6ce894.png) |
-| 数字框 | wdcd.spin_box | int / float | ![image](https://user-images.githubusercontent.com/55006226/185778352-b14027f1-aa4d-4dab-900b-3460c8d945e6.png) |
+| 数值框 | wdcd.spin_box | int / float | ![image](https://user-images.githubusercontent.com/55006226/185778352-b14027f1-aa4d-4dab-900b-3460c8d945e6.png) |
 | 下拉框 | wdcd.combo_box | int | ![image](https://user-images.githubusercontent.com/55006226/185778374-1a59d28c-2781-408a-9ff5-769b3f5358ab.png) |
 | 选色器 | wdcd.color_picker | str | ![image](https://user-images.githubusercontent.com/55006226/185778388-35956ba2-6d0a-45c0-9a28-9e217325fa6f.png) |
 
@@ -34,6 +34,15 @@ Universe Config接口模板项由一个字典构成，每一个键值对可以�
     # ...
 }
 ```
+
+对于可以存储数值的组件，还需要包括一个描述默认值的元素`default`。例如：
+```python
+{
+    'view': 'wdcd.label',
+    'default': True
+}
+```
+
 
 以下为一个模板示例：
 ```python
@@ -115,8 +124,46 @@ Universe Config接口模板项由一个字典构成，每一个键值对可以�
 ![image](https://user-images.githubusercontent.com/55006226/185778521-331717c7-556c-4c2b-bb17-2b871a363808.png)
 
 
+以下是各个组件的详细说明。
 
+## 标签
 
+id：`wdcd.label`
 
-……
+这个配置组件会显示一个文本。
 
+## 分割线
+
+id：`wdcd.line`
+
+这个配置组件会显示一条分割线。
+
+## 复选框
+
+id：`wdcd.check_box`
+
+这个配置组件会显示一个复选框。这个复选框可以在勾选和未勾选两种状态切换。
+
+## 单行文本框
+
+id：`wdcd.line_edit`
+
+这个配置组件会显示一个单行文本框，可以进行简单的纯文本编辑。
+
+## 数值框
+
+id：`wdcd.spin_box`
+
+这个配置组件会显示一个可以调节数值的数值框。
+
+## 下拉框
+
+id：`wdcd.combo_box`
+
+这个配置组件会显示一个下拉框。在存储数值时，会存储下拉框选中项目的索引而不是文本。
+
+## 选色器
+
+id：`wdcd.color_picker`
+
+这个配置组件会显示一个选色按钮。在存储数值时，会存储选中颜色的HEX值。
