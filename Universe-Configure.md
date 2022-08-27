@@ -17,7 +17,7 @@ Universe Configure接口模板项由一个字典构成，每一个键值对可�
 
 以下为应用内建的配置组件，您也可以通过插件添加您自定义的配置组件，详见文档[提供功能](https://github.com/HelloWRC/W-DesktopCountdown/wiki/%E6%8F%90%E4%BE%9B%E5%8A%9F%E8%83%BD)。
 
-| 组件名称               | 组件id            | 数值类型    | 预览                                                                                                          |
+| 组件名称               | 组件id            | 返回数值类型    | 预览                                                                                                          |
 | ---------------------- | ----------------- | ----------- | ------------------------------------------------------------------------------------------------------------- |
 | [标签](#标签)             | wdcd.label        | -           | ![image](https://user-images.githubusercontent.com/55006226/185778259-6778a921-2b12-48fc-bcc4-40173af2c7ad.png) |
 | [分割线](#分割线)         | wdcd.line         | -           | ![image](https://user-images.githubusercontent.com/55006226/185778272-156e0161-80ec-4fca-a0fe-ea8848d4bbe8.png) |
@@ -26,6 +26,8 @@ Universe Configure接口模板项由一个字典构成，每一个键值对可�
 | [数值框](#数值框)         | wdcd.spin_box     | int / float | ![image](https://user-images.githubusercontent.com/55006226/185778352-b14027f1-aa4d-4dab-900b-3460c8d945e6.png) |
 | [下拉框](#下拉框)         | wdcd.combo_box    | int         | ![image](https://user-images.githubusercontent.com/55006226/185778374-1a59d28c-2781-408a-9ff5-769b3f5358ab.png) |
 | [选色器](#选色器)         | wdcd.color_picker | str         | ![image](https://user-images.githubusercontent.com/55006226/185778388-35956ba2-6d0a-45c0-9a28-9e217325fa6f.png) |
+| [富文本编辑](#富文本编辑) | wdcd.rich_edit | str | ![image]() |
+| [文件选择器](#文件选择器) | wdcd.file_dialog | str | ![image]() |
 
 在一个配置单元中，`view`元素为要使用的组件的id。例如：
 
@@ -108,14 +110,14 @@ Universe Configure接口模板项由一个字典构成，每一个键值对可�
     'color1': {
         'view': 'wdcd.color_picker',
         'name': '这是一个颜色',
-        'default': '#45b5a8',  # 索引值
+        'default': '#45b5a8',
         # 可选选项
         'description': '在这里选择一个颜色'
     },
     'color2': {
         'view': 'wdcd.color_picker',
         'name': '这是一个颜色',
-        'default': '#c84232',  # 索引值
+        'default': '#c84232',
         # 可选选项
         'description': '在这里选择一个颜色'
     }
@@ -138,7 +140,7 @@ id：`wdcd.label`
 | ---------- | -------------- | -------- | --------- | ------------------------------------------------------ | ------------------ |
 | 文本       | `text`       | **是**  | -         | 要显示的文本。                                         | `'Hello world!'` |
 | 自动换行   | `word_warp`  | 否       | `False` | 如果是，那么在一行中无法完全显示的内容会换行到下一行。 | `True`           |
-| 是否可选择 | `selectable` | 否       | `False` | 如果为是，那么文本可以被用户选中并复制。               | `'Hello world!'` |
+| 是否可选择 | `selectable` | 否       | `False` | 如果为是，那么文本可以被用户选中并复制。               | `True` |
 
 示例：
 
@@ -310,6 +312,8 @@ id：`wdcd.color_picker`
 | 显示名     | `name`        | **是**  | -      | 这个组件在界面上显示的文字       | `'这是一个颜色'`       |
 | 描述       | `description` | 否       | 无     | 鼠标悬停在组件上时显示的提示文本 | `'在这里选择一个颜色'` |
 
+示例：
+
 ```python
 {
     'view': 'wdcd.color_picker',
@@ -325,3 +329,65 @@ id：`wdcd.color_picker`
 ![image](https://user-images.githubusercontent.com/55006226/185780619-ae3e95d3-ecba-46c4-9cae-ea866214c8cb.png)
 
 
+## 富文本编辑
+
+id：`wdcd.rich_edit`
+
+与[单行文本框](#单行文本框)类似，此组件会显示一个文本框，和一个用于打开富文本编辑器的按钮。富文本会被以html格式存储。
+
+| 配置项目   | 元素名          | 是否必填 | 默认值 | 描述                             | 示例                         |
+| ---------- | --------------- | -------- | ------ | -------------------------------- | ---------------------------- |
+| *默认值* | `default`     | **是**  | -      | 参数的默认值                     | `'欸嘿~'`                  |
+| 显示名     | `name`        | **是**  | -      | 这个组件在界面上显示的文字       | `'这是一个单行文本框'`     |
+| 描述       | `description` | 否       | 无     | 鼠标悬停在组件上时显示的提示文本 | `'在这里随便输入点啥……'` |
+| 占位文字   | `placeholder` | 否       | 无     | 在文本框没有文本时显示的展位文字 | `'ehe'`                    |
+| 占位符 | `formats` | 否 | 无 | 这个文本框要填写的占位符字典，可以在编辑时快速插入。 | `{'%a': '占位符1','%b': '占位符2'}`
+
+占位符字典的键未要插入的占位符（如`%a`），值是这个占位符的描述。
+
+示例：
+
+```python
+{
+    'view': 'wdcd.rich_edit',
+    'name': '这是一个富文本编辑器',
+    'default': '欸嘿~',
+    'placeholder': 'ehe',
+    'description': '在这里随便输入点啥……',
+    'formats': {
+        '%a': '占位符1',
+        '%b': '占位符2'
+    }
+}
+```
+
+## 文件选择器
+
+id：`wdcd.file_dialog`
+
+可以在一个窗口中选择文件路径，会返回文件路径url字符串。
+
+| 配置项目   | 元素名          | 是否必填 | 默认值 | 描述                             | 示例                         |
+| ---------- | --------------- | -------- | ------ | -------------------------------- | ---------------------------- |
+| *默认值* | `default`     | **是**  | -      | 参数的默认值                     | `'C:/Windows/explorer.exe'`                  |
+| 显示名     | `name`        | **是**  | -      | 这个组件在界面上显示的文字       | `'这是一个文件选择器'`     |
+| 选取类型 | `sel_type` | **是** | - | 要选择的类型。`0`代表文件，`1`代表目录 | `0` |
+| 打开模式 | `open_mode` | **是（仅当选取类型为文件时）** | - | 选取框的工作模式。`0`代表打开，`1`代表保存。保存模式下不支持选择目录。 | `0` |
+| 文件筛选器 | `file_types` | **是（仅当选取类型为文件时）** | - | 要显示的文件类型列表，在选取目录时不可用。详见[此处](https://doc.qt.io/qt-5/qfiledialog.html#getOpenFileName) | `'可执行文件 (*.exe)'` |
+| 初始路径 | `start_dir` | 否 | `'.'` | 选取框打开时显示的文件夹。 | `'C:/Windows/'` |
+| 描述       | `description` | 否       | 无     | 鼠标悬停在组件上时显示的提示文本 | `'请选择一个文件'` |
+
+示例：
+
+```python
+{
+    'view': 'wdcd.file_dialog',
+    'name': '选择一个文件',
+    'default': 'C:/Windows/explorer.exe',
+    'sel_type': 1,
+    'open_mode': 0,
+    'file_types': '可执行文件 (*.exe)',
+    'start_dir': 'C:/Windows',
+    'description': '请选择一个文件'
+}
+```
