@@ -26,8 +26,8 @@ Universe Configure接口模板项由一个字典构成，每一个键值对可�
 | [数值框](#数值框)         | wdcd.spin_box     | int / float | ![image](https://user-images.githubusercontent.com/55006226/185778352-b14027f1-aa4d-4dab-900b-3460c8d945e6.png) |
 | [下拉框](#下拉框)         | wdcd.combo_box    | int         | ![image](https://user-images.githubusercontent.com/55006226/185778374-1a59d28c-2781-408a-9ff5-769b3f5358ab.png) |
 | [选色器](#选色器)         | wdcd.color_picker | str         | ![image](https://user-images.githubusercontent.com/55006226/185778388-35956ba2-6d0a-45c0-9a28-9e217325fa6f.png) |
-| [富文本编辑](#富文本编辑) | wdcd.rich_edit | str | ![image]() |
-| [文件选择器](#文件选择器) | wdcd.file_dialog | str | ![image]() |
+| [富文本编辑](#富文本编辑) | wdcd.rich_edit | str | ![image](https://user-images.githubusercontent.com/55006226/187061838-e91991a3-5d30-4610-af5c-d2fc8602dcfb.png) |
+| [文件选择器](#文件选择器) | wdcd.file_dialog | str | ![image](https://user-images.githubusercontent.com/55006226/187061922-01522aa2-1e8f-4f19-a8cb-3821aad9431a.png) |
 
 在一个配置单元中，`view`元素为要使用的组件的id。例如：
 
@@ -361,6 +361,11 @@ id：`wdcd.rich_edit`
 }
 ```
 
+![image](https://user-images.githubusercontent.com/55006226/187061838-e91991a3-5d30-4610-af5c-d2fc8602dcfb.png)
+
+![image](https://user-images.githubusercontent.com/55006226/187061874-36a8418b-31e5-41e3-a3ea-0ad86d2739b5.png)
+
+
 ## 文件选择器
 
 id：`wdcd.file_dialog`
@@ -373,7 +378,7 @@ id：`wdcd.file_dialog`
 | 显示名     | `name`        | **是**  | -      | 这个组件在界面上显示的文字       | `'这是一个文件选择器'`     |
 | 选取类型 | `sel_type` | **是** | - | 要选择的类型。`0`代表文件，`1`代表目录 | `0` |
 | 打开模式 | `open_mode` | **是（仅当选取类型为文件时）** | - | 选取框的工作模式。`0`代表打开，`1`代表保存。保存模式下不支持选择目录。 | `0` |
-| 文件筛选器 | `file_types` | **是（仅当选取类型为文件时）** | - | 要显示的文件类型列表，在选取目录时不可用。详见[此处](https://doc.qt.io/qt-5/qfiledialog.html#getOpenFileName) | `'可执行文件 (*.exe)'` |
+| 文件筛选器 | `file_types` | **是（仅当选取类型为文件时）** | - | 要显示的文件类型列表，在选取目录时不可用。关于文件筛选器的填写方法，详见[此处](https://doc.qt.io/qt-5/qfiledialog.html#getOpenFileName) | `'可执行文件 (*.exe)'` |
 | 初始路径 | `start_dir` | 否 | `'.'` | 选取框打开时显示的文件夹。 | `'C:/Windows/'` |
 | 描述       | `description` | 否       | 无     | 鼠标悬停在组件上时显示的提示文本 | `'请选择一个文件'` |
 
@@ -391,3 +396,8 @@ id：`wdcd.file_dialog`
     'description': '请选择一个文件'
 }
 ```
+
+![image](https://user-images.githubusercontent.com/55006226/187061922-01522aa2-1e8f-4f19-a8cb-3821aad9431a.png)
+
+![image](https://user-images.githubusercontent.com/55006226/187062000-1913afec-aae8-4306-8710-93217731f12f.png)
+
