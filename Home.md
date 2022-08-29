@@ -4,9 +4,9 @@
 
 对于一般用户而言，这些文档可以起到较好的帮助作用。
 
-- [入门](https://github.com/HelloWRC/W-DesktopCountdown/wiki/%E5%85%A5%E9%97%A8)
-- [编辑倒计时](https://github.com/HelloWRC/W-DesktopCountdown/wiki/%E5%80%92%E8%AE%A1%E6%97%B6%E7%BC%96%E8%BE%91)
-- [应用设置](https://github.com/HelloWRC/W-DesktopCountdown/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E7%BD%AE)
+- [入门](https://github.com/HelloWRC/W-DesktopCountdown/wiki/%E5%85%A5%E9%97%A8)：关于使用本应用的基本教程。
+- [编辑倒计时](https://github.com/HelloWRC/W-DesktopCountdown/wiki/%E5%80%92%E8%AE%A1%E6%97%B6%E7%BC%96%E8%BE%91)：关于倒计时编辑页面的文档。
+- [应用设置](https://github.com/HelloWRC/W-DesktopCountdown/wiki/%E5%BA%94%E7%94%A8%E8%AE%BE%E7%BD%AE)：关于应用设置页面的文档。
 
 ## 开发
 
